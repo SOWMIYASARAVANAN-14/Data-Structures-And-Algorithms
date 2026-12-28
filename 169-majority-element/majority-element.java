@@ -1,18 +1,16 @@
 class Solution {
     public int majorityElement(int[] nums) {
-        int mx = nums[0];
-        int c=1;
-        for(int i=1;i<nums.length;i++){
-            if(nums[i]==mx){
-                c++;
-            }
-            else if(c==0){
-                mx = nums[i];
-            }
-            else {
-                c--;
-            }
+       HashMap<Integer,Integer> map = new HashMap<>();
+       for(int i=0;i<nums.length;i++){
+        map.put(nums[i],map.getOrDefault(nums[i],0)+1);
+       } 
+       int result = 0;
+       int m = nums.length;
+       for(int j=0;j<nums.length;j++){
+        if(map.get(nums[j])>m/2){
+            result = nums[j];
         }
-        return mx;
+       }
+       return result;
     }
 }
